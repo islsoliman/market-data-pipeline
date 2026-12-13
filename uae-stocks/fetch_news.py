@@ -39,6 +39,12 @@ DFM_NAMES = {
     "SALAMA": "Salama Islamic Arab Insurance",
     "DEYAAR": "Deyaar Development",
     "WATANIA": "Watania International Holding",
+    "EMIRATESNBD": "Emirates NBD",
+    "DEWA": "Dubai Electricity and Water Authority",
+    "MASQ": "Mashreq bank",
+    "CBD": "Commercial Bank of Dubai",
+    "PARKIN": "Parkin Company Dubai",
+    "ETIHADENERGY": "Etihad Energy Holding",
 }
 
 ADX_NAMES = {
@@ -67,6 +73,12 @@ ADX_NAMES = {
     "EMSTEEL": "EMSTEEL",
     "ALPHADHABI": "Alpha Dhabi Holding",
     "EMOBILITY": "Emirates Mobility",
+    "IHC": "International Holding Company",
+    "MODON": "Modon Holding",
+    "ADPORTS": "AD Ports Group",
+    "PRESIGHT": "Presight AI",
+    "MANAZEL": "Manazel PJSC",
+    "ALPHADATA": "Alpha Data PJSC",
 }
 
 # Keywords/patterns a headline must contain (case-insensitive substring, or a
@@ -110,6 +122,18 @@ MATCH_KEYWORDS = {
     "EMSTEEL": ["EMSTEEL", "Emirates Steel"],
     "ALPHADHABI": ["Alpha Dhabi"],
     "EMOBILITY": ["Emirates Mobility", "Emirates Driving"],
+    "EMIRATESNBD": ["Emirates NBD", r"\bENBD\b"],
+    "DEWA": ["Dubai Electricity", r"\bDEWA\b"],
+    "MASQ": ["Mashreq"],
+    "CBD": ["Commercial Bank of Dubai", r"\bCBD\b"],
+    "PARKIN": ["Parkin"],
+    "ETIHADENERGY": ["Etihad Energy", "Gulf Navigation"],
+    "IHC": ["International Holding", r"\bIHC\b"],
+    "MODON": ["Modon"],
+    "ADPORTS": ["AD Ports", "Abu Dhabi Ports"],
+    "PRESIGHT": ["Presight"],
+    "MANAZEL": ["Manazel"],
+    "ALPHADATA": ["Alpha Data"],
 }
 
 
