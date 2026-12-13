@@ -17,8 +17,8 @@ with `DATA_DIR` pointing inside it, then commits and pushes the changed files to
 
 | Workflow | Schedule (UTC, Mon-Fri) |
 |---|---|
-| `update_uae_stocks.yml` | 05:30, 05:50, every 20 min 06-11, 13:30 (off until switch-over) |
-| `intraday_uae_stocks.yml` | one long job per session, 05:30-09:10 start times (off until switch-over) |
+| `update_uae_stocks.yml` | 05:30, 05:50, every 20 min 06-11, 13:30 |
+| `intraday_uae_stocks.yml` | one long job per session, 05:30-09:10 start times |
 | `update_gold.yml` | manual only until switched over |
 
 ## Secrets

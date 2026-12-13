@@ -4,12 +4,11 @@ name: Update UAE stocks data
 # data repo islsoliman/gold-data using the DATA_REPO_TOKEN secret (fine-grained PAT,
 # only that repo, Contents: Read and write).
 on:
-  # Schedule is OFF until the switch-over (the old workflows in the data repo still run).
-  # schedule:
-  #   - cron: "30 5 * * 1-5"
-  #   - cron: "50 5 * * 1-5"
-  #   - cron: "*/20 6-11 * * 1-5"
-  #   - cron: "30 13 * * 1-5"
+  schedule:
+    - cron: "30 5 * * 1-5"
+    - cron: "50 5 * * 1-5"
+    - cron: "*/20 6-11 * * 1-5"
+    - cron: "30 13 * * 1-5"
   workflow_dispatch:
   push:
     branches: [main]
@@ -25,14 +24,14 @@ jobs:
     env:
       DATA_DIR: ${{ github.workspace }}/data/uae-stocks
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Check out the private data repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: islsoliman/gold-data
           token: ${{ secrets.DATA_REPO_TOKEN }}
           path: data
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Install dependencies
