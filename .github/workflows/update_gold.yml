@@ -1,12 +1,10 @@
-name: Update gold data (new home)
+name: Update gold data
 
-# Not scheduled yet: the live "Update gold data" workflow still runs in the data repo.
-# To move it here, uncomment the schedule, add the TWELVEDATA_API_KEY secret to this repo,
-# and disable the old workflow in the data repo. gold_daily.csv keeps the same path,
-# so Power BI needs no change.
+# Hourly XAU/USD daily candles -> gold_daily.csv in the private data repo (same path as before,
+# so Power BI needs no change). Needs secrets DATA_REPO_TOKEN and TWELVEDATA_API_KEY.
 on:
-  # schedule:
-  #   - cron: "17 * * * *"
+  schedule:
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
