@@ -1,0 +1,42 @@
+name: Update gold data (new home)
+
+# Not scheduled yet: the live "Update gold data" workflow still runs in the data repo.
+# To move it here, uncomment the schedule, add the TWELVEDATA_API_KEY secret to this repo,
+# and disable the old workflow in the data repo. gold_daily.csv keeps the same path,
+# so Power BI needs no change.
+on:
+  # schedule:
+  #   - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check out the private data repo
+        uses: actions/checkout@v4
+        with:
+          repository: islsoliman/gold-data
+          token: ${{ secrets.DATA_REPO_TOKEN }}
+          path: data
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch prices
+        working-directory: data
+        env:
+          TWELVEDATA_API_KEY: ${{ secrets.TWELVEDATA_API_KEY }}
+        run: python ../gold/fetch_gold.py
+      - name: Commit to the data repo if changed
+        working-directory: data
+        run: |
+          git config user.name "gold-bot"
+          git config user.email "gold-bot@users.noreply.github.com"
+          git add gold_daily.csv
+          git diff --cached --quiet && exit 0
+          git commit -m "Update gold_daily.csv"
+          for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 5; done

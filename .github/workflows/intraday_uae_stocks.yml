@@ -1,0 +1,50 @@
+name: UAE stocks intraday 30-min bars
+
+# One long-running job per trading day (scheduled runs are often delayed, so several
+# start times are listed; the concurrency group makes the extra ones wait/skip).
+# Data is pushed to the private data repo with the DATA_REPO_TOKEN secret.
+on:
+  # Schedule is OFF until the switch-over (the old workflows in the data repo still run).
+  # schedule:
+  #   - cron: "30 5 * * 1-5"
+  #   - cron: "40 5 * * 1-5"
+  #   - cron: "50 5 * * 1-5"
+  #   - cron: "10 7 * * 1-5"
+  #   - cron: "10 9 * * 1-5"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "uae-stocks/fetch_intraday.py"
+      - "uae-stocks/intraday_loop.sh"
+      - "uae-stocks/notify.py"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: uae-stocks-intraday
+  cancel-in-progress: false
+
+jobs:
+  intraday:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check out the private data repo
+        uses: actions/checkout@v4
+        with:
+          repository: islsoliman/gold-data
+          token: ${{ secrets.DATA_REPO_TOKEN }}
+          path: data
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Collect bars through the session
+        env:
+          DATA_REPO: data
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          ALERT_TO: ${{ secrets.ALERT_TO }}
+          SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
+        run: bash uae-stocks/intraday_loop.sh

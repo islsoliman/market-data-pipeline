@@ -1,0 +1,6 @@
+# Data never goes in this public repo; it lives in the private data repo.
+*.csv
+alerts_state.json
+data/
+uae-stocks/preview/
+__pycache__/

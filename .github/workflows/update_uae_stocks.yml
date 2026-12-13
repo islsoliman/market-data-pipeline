@@ -1,0 +1,61 @@
+name: Update UAE stocks data
+
+# Code lives here (public repo: free Actions minutes). Data is pushed to the private
+# data repo islsoliman/gold-data using the DATA_REPO_TOKEN secret (fine-grained PAT,
+# only that repo, Contents: Read and write).
+on:
+  # Schedule is OFF until the switch-over (the old workflows in the data repo still run).
+  # schedule:
+  #   - cron: "30 5 * * 1-5"
+  #   - cron: "50 5 * * 1-5"
+  #   - cron: "*/20 6-11 * * 1-5"
+  #   - cron: "30 13 * * 1-5"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "uae-stocks/fetch_prices.py"
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      DATA_DIR: ${{ github.workspace }}/data/uae-stocks
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check out the private data repo
+        uses: actions/checkout@v4
+        with:
+          repository: islsoliman/gold-data
+          token: ${{ secrets.DATA_REPO_TOKEN }}
+          path: data
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r uae-stocks/requirements.txt
+      - name: Fetch prices
+        run: python uae-stocks/fetch_prices.py
+      - name: Fetch news
+        run: python uae-stocks/fetch_news.py
+      - name: Fetch fundamentals
+        run: python uae-stocks/fetch_fundamentals.py
+      - name: End-of-session summary email (backup, evening run only)
+        if: github.event_name == 'schedule' && github.event.schedule == '30 13 * * 1-5'
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          ALERT_TO: ${{ secrets.ALERT_TO }}
+          SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
+        run: cd uae-stocks && python notify.py summary
+      - name: Commit to the data repo if changed
+        working-directory: data
+        run: |
+          git config user.name "uae-stocks-bot"
+          git config user.email "uae-stocks-bot@users.noreply.github.com"
+          git add uae-stocks/dfm_daily.csv uae-stocks/adx_daily.csv uae-stocks/uae_stock_news.csv uae-stocks/uae_fundamentals.csv uae-stocks/alerts_state.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update UAE stocks prices, news and fundamentals"
+          for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 5; done
