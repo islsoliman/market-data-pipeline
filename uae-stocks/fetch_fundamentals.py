@@ -8,12 +8,14 @@ OUTDIR = os.environ.get("DATA_DIR") or os.path.dirname(os.path.abspath(__file__)
 
 # ticker -> market ("dfm" / "adx"), matching fetch_prices.py / fetch_news.py scope
 DFM_TICKERS = ["TALABAT", "EMAAR", "EMAARDEV", "DIB", "DU", "SALIK", "AIRARABIA",
-               "AMANAT", "SALAMA", "DEYAAR", "WATANIA"]
+               "AMANAT", "SALAMA", "DEYAAR", "WATANIA",
+               "EMIRATESNBD", "DEWA", "MASQ", "CBD", "PARKIN", "ETIHADENERGY"]
 ADX_TICKERS = ["ADCB", "ADIB", "ADNOCDIST", "ADNOCDRILL", "ADNOCGAS", "ADNOCLS",
                "DANA", "EAND", "FAB", "2POINTZERO", "ALDAR", "FERTIGLB",
                "SPACE42", "AMR", "WAHA",
                "AGILITY", "ESHRAQ", "PUREHEALTH", "ADSB", "NMDC", "NMDCENR",
-               "BOROUGE", "EMSTEEL", "ALPHADHABI", "EMOBILITY"]
+               "BOROUGE", "EMSTEEL", "ALPHADHABI", "EMOBILITY",
+               "IHC", "MODON", "ADPORTS", "PRESIGHT", "MANAZEL", "ALPHADATA"]
 
 FIELDS = ["ticker", "market", "company_name", "market_cap", "revenue_ttm", "net_income", "eps",
           "shares_out", "pe_ratio", "forward_pe", "dividend_yield_pct",

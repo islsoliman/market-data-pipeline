@@ -2,13 +2,15 @@ import csv, json, os, sys, urllib.request
 from datetime import datetime, timezone
 
 DFM_TICKERS = ["TALABAT", "EMAAR", "EMAARDEV", "DIB", "DU", "SALIK",
-               "AIRARABIA", "AMANAT", "SALAMA", "DEYAAR", "WATANIA"]
+               "AIRARABIA", "AMANAT", "SALAMA", "DEYAAR", "WATANIA",
+               "EMIRATESNBD", "DEWA", "MASQ", "CBD", "PARKIN", "ETIHADENERGY"]
 
 ADX_TICKERS = ["ADCB", "ADIB", "ADNOCDIST", "ADNOCDRILL", "ADNOCGAS", "ADNOCLS",
                "DANA", "EAND", "FAB", "2POINTZERO", "ALDAR", "FERTIGLB",
                "SPACE42", "AMR", "WAHA",
                "AGILITY", "ESHRAQ", "PUREHEALTH", "ADSB", "NMDC", "NMDCENR",
-               "BOROUGE", "EMSTEEL", "ALPHADHABI", "EMOBILITY"]
+               "BOROUGE", "EMSTEEL", "ALPHADHABI", "EMOBILITY",
+               "IHC", "MODON", "ADPORTS", "PRESIGHT", "MANAZEL", "ALPHADATA"]
 
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
 OUTDIR = os.environ.get("DATA_DIR") or os.path.dirname(os.path.abspath(__file__))
